@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://b6v7dakbdqcul" path="res://Assets/office.png" id="1_co24e"]
 [ext_resource type="Texture2D" uid="uid://dsojhok542gwp" path="res://Assets/player.png" id="2_feb8i"]
 [ext_resource type="Script" uid="uid://dxxdfayync3m2" path="res://Scripts/player.gd" id="2_kj3p2"]
-[ext_resource type="Texture2D" uid="uid://dr4tm36cjtmtr" path="res://Assets/enemy.png" id="4_kj3p2"]
-[ext_resource type="Script" uid="uid://22tp0bhyku1r" path="res://Scripts/enemy.gd" id="4_lc7k4"]
+[ext_resource type="PackedScene" uid="uid://dd37fuji5dhsm" path="res://Prefabs/gun.tscn" id="4_jn4p2"]
+[ext_resource type="PackedScene" uid="uid://cll3iuf8isly1" path="res://enemy.tscn" id="5_lc7k4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kj3p2"]
 texture = ExtResource("1_co24e")
@@ -33,9 +33,6 @@ sources/0 = SubResource("TileSetAtlasSource_kj3p2")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lc7k4"]
 size = Vector2(12, 14)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_jn4p2"]
-size = Vector2(14, 14)
-
 [node name="Node2D" type="Node2D" unique_id=2101823516]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1526215872]
@@ -59,16 +56,9 @@ shape = SubResource("RectangleShape2D_lc7k4")
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=619512936]
 position_smoothing_enabled = true
 
-[node name="Enemy" type="CharacterBody2D" parent="." unique_id=839210213 node_paths=PackedStringArray("player")]
+[node name="Gun" parent="Player" unique_id=1964572517 instance=ExtResource("4_jn4p2")]
+position = Vector2(4.8000064, 2.6000063)
+
+[node name="Enemy" parent="." unique_id=432217318 node_paths=PackedStringArray("player") groups=["enemy"] instance=ExtResource("5_lc7k4")]
 position = Vector2(995, 163)
-scale = Vector2(5, 5)
-platform_on_leave = 2
-platform_floor_layers = 4294967040
-script = ExtResource("4_lc7k4")
 player = NodePath("../Player")
-
-[node name="Sprite2D" type="Sprite2D" parent="Enemy" unique_id=776894328]
-texture = ExtResource("4_kj3p2")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy" unique_id=97250881]
-shape = SubResource("RectangleShape2D_jn4p2")

@@ -25,4 +25,16 @@ func _physics_process(delta: float) -> void:
 		$Sprite2D.flip_h = true
 	elif velocity.x > 0:
 		$Sprite2D.flip_h = false
+	var aim = Vector2(Input.get_joy_axis(0, JOY_AXIS_RIGHT_X), Input.get_joy_axis(0, JOY_AXIS_RIGHT_Y))
+
+	if(abs($Gun.rotation) < PI/2.0 - 0.2):
+		$Gun.position.x = 5.0
+	elif abs($Gun.rotation) > PI/2.0 + 0.2:
+		$Gun.position.x = -5.0
+	
+	if(Input.is_action_just_pressed("shoot")):
+		$Gun.shoot()
+	
+	if aim.length_squared() > 0.0:
+		$Gun.dirn = aim.angle()
 	move_and_slide()
