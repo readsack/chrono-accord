@@ -59,6 +59,6 @@ position_smoothing_enabled = true
 [node name="Gun" parent="Player" unique_id=1964572517 instance=ExtResource("4_jn4p2")]
 position = Vector2(4.8000064, 2.6000063)
 
-[node name="Enemy" parent="." unique_id=432217318 node_paths=PackedStringArray("player") groups=["enemy"] instance=ExtResource("5_lc7k4")]
+[node name="Enemy" parent="." unique_id=432217318 node_paths=PackedStringArray("player") instance=ExtResource("5_lc7k4")]
 position = Vector2(995, 163)
 player = NodePath("../Player")

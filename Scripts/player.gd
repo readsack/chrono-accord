@@ -31,10 +31,11 @@ func _physics_process(delta: float) -> void:
 		$Gun.position.x = 5.0
 	elif abs($Gun.rotation) > PI/2.0 + 0.2:
 		$Gun.position.x = -5.0
-	
+
 	if(Input.is_action_just_pressed("shoot")):
-		$Gun.shoot()
+		$Gun.shoot($Gun.rotation)
 	
 	if aim.length_squared() > 0.0:
 		$Gun.dirn = aim.angle()
+	$Gun.input_dir = aim
 	move_and_slide()

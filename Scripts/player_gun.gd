@@ -1,7 +1,8 @@
 extends Node2D
 
 @export var dirn = 0.0
-var bullet_dir
+@export var bullet: Sprite2D
+@export var input_dir: Vector2
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -9,21 +10,24 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	for enemy in get_tree().get_nodes_in_group("enemy"):
-		var enemy_dir:Vector2 = enemy.global_position - global_position
-		#print(enemy_dir)
-		#rotation = enemy_dir.angle()
-		enemy_dir.angle()
-		if (abs(enemy_dir.angle() - dirn) <= PI/5.0):
-			rotation = enemy_dir.angle()
-			bullet_dir = enemy_dir.angle()
-		else:
-			rotation = dirn
-			bullet_dir = dirn
+	print(input_dir)
+	if(input_dir.length_squared() > 0.1):
+		for enemy in get_tree().get_nodes_in_group("enemy"):
+			var enemy_dir:Vector2 = enemy.global_position - global_position
+			#print(enemy_dir)
+			#rotation = enemy_dir.angle()
 			
+			if (abs(enemy_dir.angle() - dirn) <= PI/4.0):
+				rotation = enemy_dir.angle()
+				
+			else:
+				rotation = dirn
+				
+	else:
+		rotation = 0
 	
-func shoot():
-	var new_bullet:Node2D = $Bullet.duplicate()
+func shoot(bullet_dir: float):
+	var new_bullet:Node2D = bullet.duplicate()
 	new_bullet.show()
 	new_bullet.scale = Vector2(4,4)
 	new_bullet.global_position = global_position
