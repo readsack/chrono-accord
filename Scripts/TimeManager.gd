@@ -2,7 +2,7 @@ extends Node
 
 var time_factor: float = 0.1
 
-const MIN_TIME_FACTOR: float = 0.05
+const MIN_TIME_FACTOR: float = 0.1
 const MAX_TIME_FACTOR: float = 1.0
 
 func _process(delta: float) -> void:
