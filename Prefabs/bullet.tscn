@@ -6,15 +6,32 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m4f65"]
 size = Vector2(15, 8)
 
+[sub_resource type="Curve" id="Curve_m4f65"]
+_data = [Vector2(0, 0.5183247), 0.0, 0.0, 0, 0, Vector2(0.4592834, 0.83246076), 0.0459238, 0.0459238, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_tuf4i"]
+colors = PackedColorArray(0.4117647, 0.77254903, 1, 0.19607843, 0.4117647, 0.77254903, 1, 0.90588236)
+
 [node name="Bullet" type="Sprite2D" unique_id=2138845714]
 visible = false
+z_index = 1
 texture = ExtResource("1_m4f65")
 script = ExtResource("2_tuf4i")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=900274960]
+monitoring = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=883201428]
 position = Vector2(-0.5, 0)
 shape = SubResource("RectangleShape2D_m4f65")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1987570720]
+show_behind_parent = true
+top_level = true
+width = 20.0
+width_curve = SubResource("Curve_m4f65")
+default_color = Color(0.4117647, 0.77254903, 1, 0.90588236)
+gradient = SubResource("Gradient_tuf4i")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

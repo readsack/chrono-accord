@@ -13,3 +13,6 @@ position = Vector2(5, 3)
 texture = ExtResource("1_3se71")
 
 [node name="Bullet" parent="." unique_id=2138845714 instance=ExtResource("3_rjovg")]
+
+[node name="Shoot" type="Node2D" parent="." unique_id=805209757]
+position = Vector2(10, -1)

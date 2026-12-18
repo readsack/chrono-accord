@@ -30,7 +30,9 @@ func shoot(bullet_dir: float):
 	var new_bullet:Node2D = bullet.duplicate()
 	new_bullet.show()
 	new_bullet.scale = Vector2(4,4)
-	new_bullet.global_position = global_position
+	new_bullet.global_position = $Shoot.global_position
 	new_bullet.rotation = bullet_dir
+	new_bullet.clr()
+	new_bullet.set_monitoring()
 	get_tree().root.add_child(new_bullet)
 	new_bullet.velocity = Vector2.from_angle(bullet_dir)

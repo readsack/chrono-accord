@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://0g126m2cmxcu"]
+
+[ext_resource type="Texture2D" uid="uid://bgapxkvbvtoig" path="res://Assets/enemy_gun.png" id="1_g0px5"]
+[ext_resource type="Script" uid="uid://876eynp6kw5p" path="res://Scripts/enemy_gun.gd" id="2_cv5wf"]
+[ext_resource type="Texture2D" uid="uid://bn7jejsvjhjhf" path="res://Assets/enemy_bullet.png" id="3_cv5wf"]
+[ext_resource type="Script" uid="uid://lybsik2e5f6r" path="res://Scripts/enemy_bullet.gd" id="4_mrujy"]
+
+[sub_resource type="Curve" id="Curve_cv5wf"]
+_data = [Vector2(0, 0.5183247), 0.0, 0.0, 0, 0, Vector2(0.4592834, 0.83246076), 0.0459238, 0.0459238, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_cv5wf"]
+colors = PackedColorArray(1, 0.32156864, 0.2901961, 0.14509805, 1, 0.32156864, 0.2901961, 0.90588236)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m4f65"]
+size = Vector2(15, 8)
+
+[node name="enemy_gun" type="Node2D" unique_id=758720060 node_paths=PackedStringArray("bullet")]
+script = ExtResource("2_cv5wf")
+bullet = NodePath("Bullet")
+
+[node name="Enemy Gun" type="Sprite2D" parent="." unique_id=38058705]
+position = Vector2(5, 3)
+texture = ExtResource("1_g0px5")
+
+[node name="Bullet" type="Sprite2D" parent="." unique_id=2138845714]
+visible = false
+texture = ExtResource("3_cv5wf")
+script = ExtResource("4_mrujy")
+
+[node name="Line2D" type="Line2D" parent="Bullet" unique_id=987801899]
+show_behind_parent = true
+top_level = true
+width = 20.0
+width_curve = SubResource("Curve_cv5wf")
+default_color = Color(1, 0.32156864, 0.2901961, 0.90588236)
+gradient = SubResource("Gradient_cv5wf")
+
+[node name="Area2D" type="Area2D" parent="Bullet" unique_id=900274960]
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet/Area2D" unique_id=883201428]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_m4f65")
+
+[node name="Shoot" type="Node2D" parent="." unique_id=608709353]
+position = Vector2(10, -1)
+
+[connection signal="body_entered" from="Bullet/Area2D" to="Bullet" method="_on_area_2d_body_entered"]

@@ -1,22 +1,23 @@
 [gd_scene format=3 uid="uid://cll3iuf8isly1"]
 
-[ext_resource type="Script" uid="uid://22tp0bhyku1r" path="res://Scripts/enemy.gd" id="1_4gyqm"]
-[ext_resource type="Texture2D" uid="uid://dr4tm36cjtmtr" path="res://Assets/enemy.png" id="2_qi2p4"]
-[ext_resource type="PackedScene" uid="uid://b0w4j16vaap8y" path="res://Prefabs/bullet.tscn" id="3_qi2p4"]
+[ext_resource type="Script" uid="uid://22tp0bhyku1r" path="res://Scripts/enemy.gd" id="1_n7q57"]
+[ext_resource type="Texture2D" uid="uid://dr4tm36cjtmtr" path="res://Assets/enemy.png" id="2_80imi"]
+[ext_resource type="PackedScene" uid="uid://0g126m2cmxcu" path="res://Prefabs/enemy_gun.tscn" id="3_t4g6b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jn4p2"]
 size = Vector2(14, 14)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=432217318 groups=["enemy"]]
+z_index = 2
 scale = Vector2(5, 5)
 platform_on_leave = 2
 platform_floor_layers = 4294967040
-script = ExtResource("1_4gyqm")
+script = ExtResource("1_n7q57")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=206011741]
-texture = ExtResource("2_qi2p4")
+texture = ExtResource("2_80imi")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=108665339]
 shape = SubResource("RectangleShape2D_jn4p2")
 
-[node name="Bullet" parent="." unique_id=2138845714 instance=ExtResource("3_qi2p4")]
+[node name="Enemy Gun" parent="." unique_id=38058705 instance=ExtResource("3_t4g6b")]
