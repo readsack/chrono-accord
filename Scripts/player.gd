@@ -1,41 +1,52 @@
 extends CharacterBody2D
 
-@export var SPEED = 400.0
-@export var DASH_TIME = 0.2
-@export var DASH_SPEED = 1200.0
+@export var SPEED = 600.0
+@export var ACCEL = 4200.0
+@export var REV_ACCEL = 12600.0
+@export var DECEL = 4200.0
+@export var DASH_TIME:float = 0.05
+@export var DASH_SPEED = 1500.0
 
-var last_dir = Vector2.RIGHT
-var dash_timer = 0.0;
+var LAST_DIR = Vector2.ZERO
+
+enum STATE{IDLE, WALKING, DASHING, KB}
+
+var current = STATE.IDLE
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("dash"):
+		$DashTimer.set_timer(DASH_TIME)
+		current = STATE.DASHING
+		velocity = LAST_DIR * DASH_SPEED
+
 func _physics_process(delta: float) -> void:
-	var input_dir = Input.get_vector("left-joy-left", "left-joy-right", "left-joy-up", "left-joy-down")
-	if(input_dir != Vector2.ZERO && dash_timer <= 0): 
-		last_dir = input_dir
-	var dash = Input.is_action_just_pressed("dash")
+	var dir_y = Input.get_axis("left-joy-up", "left-joy-down")
+	var dir_x = Input.get_axis("left-joy-left", "left-joy-right")
+	var dir = Vector2(dir_x, dir_y).normalized()
 	
-	if(dash && dash_timer <= 0):
-		dash_timer = DASH_TIME
-		velocity = last_dir.normalized() * DASH_SPEED
-		
-	if(dash_timer > 0):
-		dash_timer -= delta
-		velocity = velocity.move_toward(Vector2.ZERO, delta * DASH_SPEED * 2.0)
+	
+	
+	if current == STATE.KB:
+		pass
+	elif current == STATE.DASHING:
+		velocity = LAST_DIR * DASH_SPEED
 	else:
-		velocity = velocity.move_toward(input_dir * SPEED, delta * SPEED * 7.0)
-	if velocity.x < 0:
-		$Sprite2D.flip_h = true
-	elif velocity.x > 0:
-		$Sprite2D.flip_h = false
-	var aim = Vector2(Input.get_joy_axis(0, JOY_AXIS_RIGHT_X), Input.get_joy_axis(0, JOY_AXIS_RIGHT_Y))
-
-	if(abs($Gun.rotation) < PI/2.0 - 0.2):
-		$Gun.position.x = 5.0
-	elif abs($Gun.rotation) > PI/2.0 + 0.2:
-		$Gun.position.x = -5.0
-
-	if(Input.is_action_just_pressed("shoot")):
-		$Gun.shoot($Gun.rotation)
-	
-	if aim.length_squared() > 0.0:
-		$Gun.dirn = aim.angle()
-	$Gun.input_dir = aim
+		if dir != Vector2.ZERO:
+			
+			var eff_accel = ACCEL
+			if velocity.dot(dir) < 0:
+				eff_accel = REV_ACCEL
+			
+			LAST_DIR = dir
+			velocity = velocity.move_toward(dir.normalized() * SPEED, eff_accel * delta)
+		else:
+			velocity = velocity.move_toward(Vector2.ZERO, DECEL * delta)
+		if (velocity.length() < 1.0):
+			current = STATE.IDLE
+		else:
+			current = STATE.WALKING
 	move_and_slide()
+
+
+func _on_dash_timer_timeout() -> void:
+	current = STATE.IDLE

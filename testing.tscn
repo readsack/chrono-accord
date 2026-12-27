@@ -3,8 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://b6v7dakbdqcul" path="res://Assets/office.png" id="1_co24e"]
 [ext_resource type="Texture2D" uid="uid://dsojhok542gwp" path="res://Assets/player.png" id="2_feb8i"]
 [ext_resource type="Script" uid="uid://dxxdfayync3m2" path="res://Scripts/player.gd" id="2_kj3p2"]
-[ext_resource type="PackedScene" uid="uid://dd37fuji5dhsm" path="res://Prefabs/gun.tscn" id="4_jn4p2"]
-[ext_resource type="PackedScene" uid="uid://cll3iuf8isly1" path="res://Prefabs/enemy.tscn" id="5_lc7k4"]
+[ext_resource type="PackedScene" uid="uid://btjf5vqr1nlxn" path="res://Prefabs/timer.tscn" id="4_kj3p2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kj3p2"]
 texture = ExtResource("1_co24e")
@@ -41,11 +40,11 @@ tile_map_data = PackedByteArray("AAAAAAAAAAABAAEAAAAAAAEAAAABAAEAAAAAAAIAAAABAAE
 tile_set = SubResource("TileSet_64ehp")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=984584743 groups=["player"]]
-position = Vector2(337.99997, 265.99997)
+position = Vector2(311, 89.000015)
 scale = Vector2(5, 5)
 motion_mode = 1
 script = ExtResource("2_kj3p2")
-SPEED = 500.0
+DASH_SPEED = 1400.0
 
 [node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=1604885836]
 texture = ExtResource("2_feb8i")
@@ -54,12 +53,8 @@ texture = ExtResource("2_feb8i")
 shape = SubResource("RectangleShape2D_lc7k4")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=619512936]
-position_smoothing_enabled = true
+zoom = Vector2(0.7, 0.7)
 
-[node name="Gun" parent="Player" unique_id=1964572517 instance=ExtResource("4_jn4p2")]
-z_index = 10
-position = Vector2(4.8000064, 2.6000063)
+[node name="DashTimer" parent="Player" unique_id=1290478004 instance=ExtResource("4_kj3p2")]
 
-[node name="Enemy" parent="." unique_id=432217318 node_paths=PackedStringArray("player") instance=ExtResource("5_lc7k4")]
-position = Vector2(995, 163)
-player = NodePath("../Player")
+[connection signal="timeout" from="Player/DashTimer" to="Player" method="_on_dash_timer_timeout"]
