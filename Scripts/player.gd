@@ -1,23 +1,28 @@
 extends CharacterBody2D
 
 @export var SPEED = 600.0
-@export var ACCEL = 4200.0
+@export var ACCEL = 3000.0
 @export var REV_ACCEL = 12600.0
 @export var DECEL = 4200.0
-@export var DASH_TIME:float = 0.05
-@export var DASH_SPEED = 1500.0
+@export var DASH_TIME:float = 0.1
+@export var DASH_SPEED = 1200.0
+@export var DASH_COOLDOWN = 1.0
 
-var LAST_DIR = Vector2.ZERO
+
+var can_dash = true
+var LAST_DIR = Vector2.RIGHT
 
 enum STATE{IDLE, WALKING, DASHING, KB}
 
 var current = STATE.IDLE
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("dash"):
+	if event.is_action_pressed("dash") and can_dash:
 		$DashTimer.set_timer(DASH_TIME)
 		current = STATE.DASHING
 		velocity = LAST_DIR * DASH_SPEED
+		can_dash = false
+		
 
 func _physics_process(delta: float) -> void:
 	var dir_y = Input.get_axis("left-joy-up", "left-joy-down")
@@ -34,7 +39,7 @@ func _physics_process(delta: float) -> void:
 		if dir != Vector2.ZERO:
 			
 			var eff_accel = ACCEL
-			if velocity.dot(dir) < 0:
+			if velocity.dot(dir) <= 0:
 				eff_accel = REV_ACCEL
 			
 			LAST_DIR = dir
@@ -49,4 +54,10 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_dash_timer_timeout() -> void:
-	current = STATE.IDLE
+	if current == STATE.DASHING:
+		current = STATE.IDLE
+		$DashCooldown.set_timer(DASH_COOLDOWN)
+		
+
+func _on_dash_cooldown_timeout() -> void:
+	can_dash = true

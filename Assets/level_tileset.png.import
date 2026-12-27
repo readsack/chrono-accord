@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dvdfbbpe3q3oc"
-path="res://.godot/imported/player_gun.png-f44ad27763ca06e630b41fb214bc9ca6.ctex"
+uid="uid://bmqvvcivfpkax"
+path="res://.godot/imported/level_tileset.png-c82f202b8cc4a7195d44f9b81e4be6b3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/player_gun.png"
-dest_files=["res://.godot/imported/player_gun.png-f44ad27763ca06e630b41fb214bc9ca6.ctex"]
+source_file="res://Assets/level_tileset.png"
+dest_files=["res://.godot/imported/level_tileset.png-c82f202b8cc4a7195d44f9b81e4be6b3.ctex"]
 
 [params]
 

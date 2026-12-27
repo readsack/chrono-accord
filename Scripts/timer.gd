@@ -10,6 +10,6 @@ func set_timer(time: float):
 func _process(delta: float) -> void:
 	if TIMER > 0:
 		TIMER -= delta
-	else:
-		TIMER = 0
-		timeout.emit()
+		if(TIMER <= 0):
+			TIMER = 0
+			timeout.emit()
