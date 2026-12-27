@@ -21,8 +21,10 @@ TimeManager="*uid://dum0youhooqwr"
 
 [display]
 
+window/size/viewport_width=192
+window/size/viewport_height=120
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+window/stretch/scale_mode="integer"
 
 [editor_plugins]
 

@@ -2,9 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://bmqvvcivfpkax" path="res://Assets/level_tileset.png" id="1_lc7k4"]
 [ext_resource type="Script" uid="uid://dxxdfayync3m2" path="res://Scripts/player.gd" id="2_kj3p2"]
+[ext_resource type="Texture2D" uid="uid://cjwdn6biu4476" path="res://Assets/gun.png" id="4_11ixh"]
+[ext_resource type="Texture2D" uid="uid://tyv2lapcg612" path="res://Assets/shadow.png" id="4_jn4p2"]
 [ext_resource type="PackedScene" uid="uid://btjf5vqr1nlxn" path="res://Prefabs/timer.tscn" id="4_kj3p2"]
 [ext_resource type="Texture2D" uid="uid://dcm44dwv0yxy3" path="res://Assets/player_head.png" id="4_lc7k4"]
 [ext_resource type="Texture2D" uid="uid://dbxn1e73npsvh" path="res://Assets/player_body.png" id="5_jn4p2"]
+[ext_resource type="Texture2D" uid="uid://bb116bx4wgdb5" path="res://Assets/player_hand.png" id="8_w078t"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kj3p2"]
 texture = ExtResource("1_lc7k4")
@@ -43,6 +46,181 @@ size = Vector2(14, 10)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ybq6y"]
 size = Vector2(10, 9)
 
+[sub_resource type="Animation" id="Animation_lc7k4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprites/Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -4.9999995)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprites/Sprite2D2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 3.9999998)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprites/Sprite2D3:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-0.5, 5)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprites/Sprite2D:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprites/Sprite2D2:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_jn4p2"]
+resource_name = "idle"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprites/Sprite2D:position")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.4, 0.5, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -4.9999995), Vector2(0, -3.5), Vector2(0, -1), Vector2(0, -1), Vector2(0, -3.5), Vector2(0, -5), Vector2(0, -5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprites/Sprite2D2:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 3.9999998), Vector2(0, 5), Vector2(0, 3.9999998)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprites/Sprite2D3:position")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-0.5, 5), Vector2(-0.5, 6), Vector2(-0.5, 5)]
+}
+
+[sub_resource type="Animation" id="Animation_ybq6y"]
+resource_name = "move"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprites/Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.15707963267948966]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprites/Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -4.9999995), Vector2(1.5, -4)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprites/Sprite2D2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 3.9999998), Vector2(0, 4)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprites/Sprite2D2:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.15707963267948966]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprites/Sprite2D3:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-0.5, 5), Vector2(-1.5, 5)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ybq6y"]
+_data = {
+&"RESET": SubResource("Animation_lc7k4"),
+&"idle": SubResource("Animation_jn4p2"),
+&"move": SubResource("Animation_ybq6y")
+}
+
 [node name="Node2D" type="Node2D" unique_id=2101823516]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1526215872]
@@ -50,10 +228,14 @@ tile_map_data = PackedByteArray("AAAAAAAAAAABAAEAAAAAAAEAAAABAAEAAAAAAAIAAAABAAE
 tile_set = SubResource("TileSet_64ehp")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=984584743 groups=["player"]]
+scale = Vector2(1.2, 1.2)
 motion_mode = 1
 script = ExtResource("2_kj3p2")
-ACCEL = 4200.0
-REV_ACCEL = 14400.0
+SPEED = 100.0
+ACCEL = 700.0
+REV_ACCEL = 2100.0
+DECEL = 700.0
+DASH_SPEED = 250.0
 
 [node name="head_collider" type="CollisionShape2D" parent="Player" unique_id=961322788]
 position = Vector2(0, -5)
@@ -64,12 +246,36 @@ position = Vector2(0, 5.5)
 shape = SubResource("RectangleShape2D_ybq6y")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=619512936]
+zoom = Vector2(0.7, 0.7)
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0
 
 [node name="DashTimer" parent="Player" unique_id=1290478004 instance=ExtResource("4_kj3p2")]
 
 [node name="DashCooldown" parent="Player" unique_id=1707956703 instance=ExtResource("4_kj3p2")]
 
+[node name="Hand" type="Node2D" parent="Player" unique_id=1431901347]
+rotation = -0.2179746
+
+[node name="Gun" type="Sprite2D" parent="Player/Hand" unique_id=1194787438]
+position = Vector2(21.956871, -1.1979537)
+rotation = -0.1445995
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("4_11ixh")
+
+[node name="PlayerHand" type="Sprite2D" parent="Player/Hand" unique_id=1443721859]
+position = Vector2(17.626534, 1.3435769)
+rotation = -0.10838645
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_w078t")
+
 [node name="Sprites" type="Node2D" parent="Player" unique_id=2101103348]
+
+[node name="Sprite2D3" type="Sprite2D" parent="Player/Sprites" unique_id=1676762703]
+position = Vector2(-0.5, 5)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("4_jn4p2")
+offset = Vector2(0, 1)
 
 [node name="Sprite2D2" type="Sprite2D" parent="Player/Sprites" unique_id=1588053218]
 position = Vector2(0, 3.9999998)
@@ -78,6 +284,9 @@ texture = ExtResource("5_jn4p2")
 [node name="Sprite2D" type="Sprite2D" parent="Player/Sprites" unique_id=573389853]
 position = Vector2(0, -4.9999995)
 texture = ExtResource("4_lc7k4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player" unique_id=1696962137]
+libraries/ = SubResource("AnimationLibrary_ybq6y")
 
 [connection signal="timeout" from="Player/DashTimer" to="Player" method="_on_dash_timer_timeout"]
 [connection signal="timeout" from="Player/DashCooldown" to="Player" method="_on_dash_cooldown_timeout"]
