@@ -1,11 +1,11 @@
 extends Sprite2D
 
 @export var DAMAGE = 10.0
-@export var FIRING_SPEED = 0.3
+@export var FIRING_SPEED = 0.1
 @export var BULLET:PackedScene
-@export var BULLET_SPEED = 300.0
+@export var BULLET_SPEED = 200.0
 @export var SHAKE_STRENGTH = 5.0
-@export var SHAKE_FADE = 30.0
+@export var SHAKE_FADE = 50.0
 var can_shoot = true
 
 func shoot() -> bool:

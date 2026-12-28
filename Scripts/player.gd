@@ -44,17 +44,20 @@ func _input(event: InputEvent) -> void:
 		velocity = LAST_DIR * DASH_SPEED
 		can_dash = false
 		setup_trails()
-	if event.is_action_pressed("shoot", true):
-		var shot = $Hand/Gun.shoot()
-		if shot:
-			$Camera2D.trigger_strength($Hand/Gun.SHAKE_STRENGTH, $Hand/Gun.SHAKE_FADE)
+	
 	
 func _process(delta: float) -> void:
 	var right_x = Input.get_joy_axis(0, JOY_AXIS_RIGHT_X)
 	var right_y = Input.get_joy_axis(0, JOY_AXIS_RIGHT_Y)
 	
+	
+	if Input.is_action_pressed("shoot"):
+		var shot = $Hand/Gun.shoot()
+		if shot:
+			$Camera2D.trigger_strength($Hand/Gun.SHAKE_STRENGTH, $Hand/Gun.SHAKE_FADE)
+	
 	var dir = Vector2(right_x, right_y)
-	$Camera2D.position = dir.normalized() * 5.0
+	$Camera2D.position = dir.normalized() * dir.length() * 10.0
 	if dir == Vector2.ZERO:
 		$Camera2D.position = Vector2(0,0)
 	$Hand.rotation = dir.angle()
