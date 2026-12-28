@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b6v7dakbdqcul"
-path="res://.godot/imported/office.png-79190a92e108f6e1c0819f5314bce218.ctex"
+uid="uid://doo52kps4p7fs"
+path="res://.godot/imported/bullet.png-4c3a60f3b94fcc693bdb889fe34d5669.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/office.png"
-dest_files=["res://.godot/imported/office.png-79190a92e108f6e1c0819f5314bce218.ctex"]
+source_file="res://Assets/bullet.png"
+dest_files=["res://.godot/imported/bullet.png-4c3a60f3b94fcc693bdb889fe34d5669.ctex"]
 
 [params]
 

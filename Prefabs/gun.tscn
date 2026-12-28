@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dd37fuji5dhsm"]
+
+[ext_resource type="Texture2D" uid="uid://cjwdn6biu4476" path="res://Assets/gun.png" id="1_3se71"]
+[ext_resource type="Script" uid="uid://bc2emuuybt1up" path="res://Scripts/gun.gd" id="2_26ca0"]
+[ext_resource type="PackedScene" uid="uid://btjf5vqr1nlxn" path="res://Prefabs/timer.tscn" id="3_rjovg"]
+[ext_resource type="PackedScene" uid="uid://b0w4j16vaap8y" path="res://Prefabs/bullet.tscn" id="4_ytxkc"]
+
+[node name="Gun" type="Sprite2D" unique_id=1014341752]
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_3se71")
+script = ExtResource("2_26ca0")
+BULLET = ExtResource("4_ytxkc")
+
+[node name="ShootTimer" parent="." unique_id=1290478004 instance=ExtResource("3_rjovg")]
+
+[node name="Muzzle" type="Node2D" parent="." unique_id=674087035]
+position = Vector2(16.25, -3.75)
+
+[connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]

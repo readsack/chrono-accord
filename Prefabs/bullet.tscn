@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b0w4j16vaap8y"]
+
+[ext_resource type="Texture2D" uid="uid://doo52kps4p7fs" path="res://Assets/bullet.png" id="1_0oen4"]
+[ext_resource type="Script" uid="uid://dji2hor5eqsx1" path="res://Scripts/bullet.gd" id="2_m4f65"]
+
+[node name="Bullet" type="Sprite2D" unique_id=1783077935]
+z_index = 4
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_0oen4")
+offset = Vector2(0, 1)
+script = ExtResource("2_m4f65")
