@@ -8,10 +8,13 @@ extends CharacterBody2D
 @export var DASH_SPEED = 1200.0
 @export var DASH_COOLDOWN = 1.0
 
+@export var head_back: Texture2D
+@export var body_back: Texture2D
+@export var head: Texture2D
+@export var body: Texture2D
 
 var can_dash = true
 var LAST_DIR = Vector2.RIGHT
-
 enum STATE{IDLE, WALKING, DASHING, KB}
 
 var current = STATE.IDLE
@@ -28,7 +31,6 @@ func _input(event: InputEvent) -> void:
 		can_dash = false
 		
 func _process(delta: float) -> void:
-
 	var right_x = Input.get_joy_axis(0, JOY_AXIS_RIGHT_X)
 	var right_y = Input.get_joy_axis(0, JOY_AXIS_RIGHT_Y)
 	
@@ -43,8 +45,15 @@ func _process(delta: float) -> void:
 		STATE.IDLE:
 			play_anim("idle")
 		STATE.WALKING, STATE.DASHING:
-			play_anim("move")
+			if abs(velocity.x) >= abs(velocity.y):
+				play_anim("move")
+			elif velocity.y < 0:
+				play_anim("move_vert")
+			else:
+				play_anim("move_down")
 		
+		
+
 func play_anim(anim):
 
 	if last_anim != anim:
@@ -56,8 +65,7 @@ func play_anim(anim):
 func _physics_process(delta: float) -> void:
 	var dir_y = Input.get_axis("left-joy-up", "left-joy-down")
 	var dir_x = Input.get_axis("left-joy-left", "left-joy-right")
-	var dir = Vector2(dir_x, dir_y).normalized()
-	
+	var dir = Vector2(dir_x, dir_y).limit_length(1.0)
 	
 	
 	if current == STATE.KB:
@@ -71,17 +79,25 @@ func _physics_process(delta: float) -> void:
 			if velocity.dot(dir) <= 0:
 				eff_accel = REV_ACCEL
 			
-			LAST_DIR = dir
+			LAST_DIR = dir.normalized()
 			velocity = velocity.move_toward(dir.normalized() * SPEED, eff_accel * delta)
 		else:
 			velocity = velocity.move_toward(Vector2.ZERO, DECEL * delta)
+		
+
 		
 		if velocity.x > 0:
 			$Sprites.scale.x = 1.0
 		elif velocity.x < 0:
 			$Sprites.scale.x = -1.0
-			
-		
+
+		if velocity.y < 0:
+			$Sprites/Sprite2D.texture = head_back
+			$Sprites/Sprite2D2.texture = body_back
+		elif velocity.y > 0:
+			$Sprites/Sprite2D.texture = head
+			$Sprites/Sprite2D2.texture = body
+
 		if (velocity.length() < 1.0):
 			current = STATE.IDLE	
 		else:
@@ -93,6 +109,7 @@ func _on_dash_timer_timeout() -> void:
 	if current == STATE.DASHING:
 		current = STATE.WALKING
 		$DashCooldown.set_timer(DASH_COOLDOWN)
+
 		
 
 func _on_dash_cooldown_timeout() -> void:
