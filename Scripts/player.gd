@@ -4,7 +4,7 @@ extends CharacterBody2D
 @export var ACCEL = 3000.0
 @export var REV_ACCEL = 12600.0
 @export var DECEL = 4200.0
-@export var DASH_TIME:float = 0.1
+@export var DASH_TIME:float = 0.2
 @export var DASH_SPEED = 1200.0
 @export var DASH_COOLDOWN = 1.0
 
@@ -13,12 +13,26 @@ extends CharacterBody2D
 @export var head: Texture2D
 @export var body: Texture2D
 
+@export var TRAIL_TIME = 0.3
+
+
 var can_dash = true
 var LAST_DIR = Vector2.RIGHT
 enum STATE{IDLE, WALKING, DASHING, KB}
 
 var current = STATE.IDLE
 var last_anim = "idle"
+var drawing_trail = false
+
+func setup_trails():
+	$TrailTimer.set_timer(TRAIL_TIME)
+	$Line2D.modulate.a = 1.0
+	$Line2D2.modulate.a = 1.0
+	$Line2D.add_point($TrailPoints/Node2D.global_position)
+	$Line2D2.add_point($TrailPoints/Node2D2.global_position)
+	
+	drawing_trail = true
+			
 
 func _ready() -> void:
 	$AnimationPlayer.play('idle')
@@ -29,6 +43,7 @@ func _input(event: InputEvent) -> void:
 		current = STATE.DASHING
 		velocity = LAST_DIR * DASH_SPEED
 		can_dash = false
+		setup_trails()
 		
 func _process(delta: float) -> void:
 	var right_x = Input.get_joy_axis(0, JOY_AXIS_RIGHT_X)
@@ -53,6 +68,10 @@ func _process(delta: float) -> void:
 				play_anim("move_down")
 		
 		
+func fade_out(line):
+	var tween := create_tween()
+	tween.tween_property(line, "modulate:a", 0.0, 0.4)
+	tween.tween_callback(line.clear_points)
 
 func play_anim(anim):
 
@@ -67,6 +86,10 @@ func _physics_process(delta: float) -> void:
 	var dir_x = Input.get_axis("left-joy-left", "left-joy-right")
 	var dir = Vector2(dir_x, dir_y).limit_length(1.0)
 	
+	
+	if drawing_trail:
+		$Line2D.add_point($TrailPoints/Node2D.global_position)
+		$Line2D2.add_point($TrailPoints/Node2D2.global_position)
 	
 	if current == STATE.KB:
 		pass
@@ -110,7 +133,13 @@ func _on_dash_timer_timeout() -> void:
 		current = STATE.WALKING
 		$DashCooldown.set_timer(DASH_COOLDOWN)
 
-		
+	
 
 func _on_dash_cooldown_timeout() -> void:
 	can_dash = true
+
+
+func _on_trail_timer_timeout() -> void:
+	drawing_trail = false
+	fade_out($Line2D)
+	fade_out($Line2D2)
